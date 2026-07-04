@@ -14,6 +14,7 @@ import quizRoutes from "./routes/quizRoutes.js";
 import sessionRoutes from "./routes/sessionRoutes.js";
 import messageRoutes from "./routes/messageRoutes.js";
 import matchingRoutes from "./routes/matchingRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
 
 const app = express();
 const httpServer = createServer(app);
@@ -37,6 +38,8 @@ app.use(
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+
+app.use("/api/chat", chatRoutes);
 
 // Connect to MongoDB
 connectDB();

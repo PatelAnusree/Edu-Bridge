@@ -1,6 +1,7 @@
 .dashboard-container {
   padding: var(--spacing-xl) 0;
   min-height: calc(100vh - 200px);
+  flex: 1;
 }
 
 .dashboard-container h1 {
@@ -36,6 +37,12 @@
 .widget p {
   color: var(--text-light);
   margin: 0;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 768px) {

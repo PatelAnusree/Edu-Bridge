@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import Chatbot from '../components/chat/Chatbot';
 import '../styles/studentDashboard.css';
 
 // ── Sidebar nav items ─────────────────────────────────────────────────────────
@@ -11,7 +12,6 @@ const NAV = [
   { key: 'quiz',        icon: '📝', label: 'Quizzes' },
   { key: 'resources',   icon: '📚', label: 'Resources' },
   { key: 'activities',  icon: '🎯', label: 'Extra-Curricular' },
-  { key: 'ai-buddy',    icon: '🤖', label: 'AI Chat Buddy' },
   { key: 'profile',     icon: '👤', label: 'Profile' },
 ];
 
@@ -148,6 +148,7 @@ const StudentDashboard = () => {
           </div>
         </footer>
       </div>
+      <Chatbot />
     </div>
   );
 };
@@ -181,7 +182,6 @@ const TabContent = ({ tab, data, user, lc, navigate, setActiveTab }) => {
     case 'quiz':       return <QuizTab navigate={navigate} />;
     case 'resources':  return <PlaceholderTab icon="📚" title="Resources" msg="Learning resources and study materials will appear here." />;
     case 'activities': return <ActivitiesTab interests={data?.student?.extraCurricularInterests} />;
-    case 'ai-buddy':   return <AIBuddyTab />;
     case 'profile':    return <ProfileTab student={data?.student} user={user} />;
     default:           return null;
   }
@@ -466,49 +466,6 @@ const ActivitiesTab = ({ interests }) => (
     )}
   </div>
 );
-
-// ── AI Buddy Tab ──────────────────────────────────────────────────────────────
-const AIBuddyTab = () => {
-  const [messages, setMessages] = useState([
-    { from: 'ai', text: 'Hi! I\'m your AI Study Buddy 🤖 Ask me anything about your subjects or learning!' },
-  ]);
-  const [input, setInput] = useState('');
-
-  const send = () => {
-    if (!input.trim()) return;
-    setMessages(prev => [
-      ...prev,
-      { from: 'user', text: input },
-      { from: 'ai', text: '🚧 AI integration coming soon! I\'ll be able to answer your questions shortly.' },
-    ]);
-    setInput('');
-  };
-
-  return (
-    <div className="tab-section ai-tab">
-      <h2>🤖 AI Chat Buddy</h2>
-      <div className="ai-chat-box">
-        <div className="ai-messages">
-          {messages.map((m, i) => (
-            <div key={i} className={`ai-msg ${m.from}`}>
-              {m.from === 'ai' && <div className="ai-avatar">🤖</div>}
-              <div className="ai-bubble">{m.text}</div>
-            </div>
-          ))}
-        </div>
-        <div className="ai-input-row">
-          <input
-            value={input}
-            onChange={e => setInput(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && send()}
-            placeholder="Ask your AI buddy something…"
-          />
-          <button className="btn btn-primary" onClick={send}>Send</button>
-        </div>
-      </div>
-    </div>
-  );
-};
 
 // ── Profile Tab ───────────────────────────────────────────────────────────────
 const ProfileTab = ({ student, user }) => (

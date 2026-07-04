@@ -23,7 +23,7 @@ export const AuthProvider = ({ children }) => {
   // Stable axios instance — never recreated, token injected via interceptor
   const apiClient = useMemo(() => {
     const instance = axios.create({
-      baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+      baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5050/api',
     });
     instance.interceptors.request.use((config) => {
       const t = getStoredToken();
