@@ -1,0 +1,262 @@
+/* ── Shell ─────────────────────────────────────────────────────────────────── */
+.mr-shell {
+  background: #f1f5f9;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+
+.mr-card {
+  background: #fff;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 680px;
+  padding: 2.5rem 2.5rem 2rem;
+}
+
+/* ── Step header ───────────────────────────────────────────────────────────── */
+.mr-step-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.mr-step-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+.mr-step-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  margin: 0 0 0.2rem;
+}
+.mr-step-sub {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* ── Progress dots ─────────────────────────────────────────────────────────── */
+.mr-dots {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 1.75rem;
+}
+.mr-dot {
+  height: 5px;
+  flex: 1;
+  border-radius: 3px;
+  background: #e2e8f0;
+  transition: background 0.3s;
+}
+.mr-dot.done, .mr-dot.active { background: var(--primary); }
+
+/* ── Step body ─────────────────────────────────────────────────────────────── */
+.mr-step-body { margin-bottom: 0.5rem; }
+
+/* ── Toggle buttons ────────────────────────────────────────────────────────── */
+.mr-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.mr-toggle-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.88rem;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-weight: 500;
+}
+.mr-toggle-btn:hover { border-color: var(--primary); color: var(--primary); }
+.mr-toggle-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Chip group (many options) ─────────────────────────────────────────────── */
+.mr-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Checkbox label ────────────────────────────────────────────────────────── */
+.mr-check-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+.mr-check-label input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
+
+/* ── What to deliver grid ──────────────────────────────────────────────────── */
+.mr-deliver-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.mr-deliver-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s;
+}
+.mr-deliver-card:hover { border-color: var(--primary); }
+.mr-deliver-card.active { border-color: var(--primary); background: rgba(79,70,229,0.04); }
+.deliver-icon { font-size: 1.8rem; flex-shrink: 0; }
+.mr-deliver-card strong { font-size: 0.95rem; color: var(--text); display: block; }
+.mr-deliver-card p { font-size: 0.78rem; color: var(--text-light); margin: 0.15rem 0 0; }
+
+/* ── Day chips ─────────────────────────────────────────────────────────────── */
+.mr-day-chips {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+.mr-day-chip {
+  width: 44px; height: 44px;
+  border-radius: 0.6rem;
+  border: 1.5px solid #e2e8f0;
+  background: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.mr-day-chip:hover { border-color: var(--primary); color: var(--primary); }
+.mr-day-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* ── Slot grid ─────────────────────────────────────────────────────────────── */
+.mr-slot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Upload box ────────────────────────────────────────────────────────────── */
+.mr-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 2rem;
+  border: 2px dashed #e2e8f0;
+  border-radius: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  text-align: center;
+  background: #fafafa;
+}
+.mr-upload-box:hover { border-color: var(--primary); }
+.mr-upload-icon { font-size: 2rem; }
+.mr-upload-box strong { font-size: 0.95rem; color: var(--text); }
+.mr-upload-box span { font-size: 0.78rem; color: var(--text-light); }
+
+/* ── Emergency box ─────────────────────────────────────────────────────────── */
+.mr-emergency-box {
+  background: #f8fafc;
+  border-radius: 0.9rem;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.mr-emergency-box strong { display: block; font-size: 0.95rem; color: var(--text); margin-bottom: 0.75rem; }
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+.form-grid-3 input {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.88rem;
+  width: 100%;
+}
+.form-grid-3 input:focus { outline: none; border-color: var(--primary); }
+
+/* ── Agree checkboxes ──────────────────────────────────────────────────────── */
+.mr-agree-group { display: flex; flex-direction: column; gap: 0.75rem; }
+.mr-agree-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.mr-agree-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
+
+/* ── Navigation ────────────────────────────────────────────────────────────── */
+.mr-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f1f5f9;
+}
+.mr-back-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: color 0.2s;
+}
+.mr-back-btn:hover { color: var(--text); }
+.mr-next-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(79,70,229,0.3);
+}
+.mr-next-btn:hover { box-shadow: 0 6px 20px rgba(79,70,229,0.4); transform: translateY(-1px); }
+.mr-next-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .mr-card { padding: 1.5rem 1.25rem; }
+  .mr-deliver-grid { grid-template-columns: 1fr; }
+  .form-grid-3 { grid-template-columns: 1fr; }
+  .mr-slot-grid { grid-template-columns: 1fr; }
+}

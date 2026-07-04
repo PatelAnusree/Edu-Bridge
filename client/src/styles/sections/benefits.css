@@ -1,0 +1,44 @@
+.benefits-section {
+  padding: var(--spacing-2xl) 0;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-2xl);
+  margin-top: var(--spacing-xl);
+}
+
+.benefit-column {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(6, 182, 212, 0.05));
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--primary);
+}
+
+.benefit-column h3 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-xl);
+}
+
+.benefits-list {
+  list-style: none;
+}
+
+.benefits-list li {
+  padding: var(--spacing-md) 0;
+  color: var(--text);
+  font-size: var(--text-base);
+  border-bottom: 1px solid rgba(79, 70, 229, 0.1);
+}
+
+.benefits-list li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
